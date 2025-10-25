@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo App</title>
+  </head>
+  <style>
+  body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    background-color: #8c3a3a;
+  }
+
+  input[type="text"] {
+    padding: 8px;
+    width: 250px;
+    font-size: 16px;
+    margin-right: 10px;
+  }
+
+  button {
+    padding: 8px 12px;
+    font-size: 16px;
+    cursor: pointer;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+  }
+
+  button:hover {
+    background-color: #0056b3;
+  }
+
+  h3 {
+    background-color: white;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  h3 div {
+    flex-grow: 1;
+  }
+
+  h3 button {
+    background-color: #dc3545;
+    margin-left: 10px;
+  }
+
+  h3 button:hover {
+    background-color: #a71d2a;
+  }
+</style>
+  <body>
+    <input type="text" placeholder="Add your data" />
+    <button onclick="addTodo()">ADD</button>
+
+    <script>
+      let ctr=1;
+      function addTodo(){
+        let a=document.querySelector("input")
+        let b=document.createElement("h3")
+         b.setAttribute("id",ctr)
+        b.innerHTML="<div>" + a.value + "</div> <button onclick='onDelete(" + ctr + ")'>Delete</button>";
+        let parent=document.querySelector("body")
+        parent.appendChild(b)
+        ctr+=1;
+      }
+
+      function onDelete(index){
+        let a=document.getElementById(index)
+        let parent=document.querySelector("body");
+        parent.removeChild(a)
+      }
+
+    </script>
+  </body>
+</html>
+ 
